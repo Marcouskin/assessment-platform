@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katacoda Clone - Educational Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- xterm.js desde CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.css" />
+    <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.js"></script>
+    
+    <!-- marked.js desde CDN para parsear Markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked@11.1.1/marked.min.js"></script>
+    
+    <!-- Socket.io Client desde CDN -->
+    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+</head>
+<body>
+    <!-- Vista Home: Menú de Selección de Cursos -->
+    <div id="home-view" class="view active">
+        <div class="home-container">
+            <header class="home-header">
+                <h1>Evaluación de Competencias Técnicas</h1>
+                <p>Elige una tecnología para comenzar tu evaluación</p>
+            </header>
+            <div id="courses-grid" class="courses-grid">
+                <!-- Las tarjetas de cursos se generarán dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Vista Resultados: Componente de Resultados de Evaluación -->
+    <div id="results-view" class="view">
+        <div class="results-container">
+            <div id="results-content">
+                <!-- El contenido de resultados se generará dinámicamente -->
+            </div>
+            <button id="results-home-btn" class="results-home-button">Volver al Inicio</button>
+        </div>
+    </div>
+
+    <!-- Vista Lección: Pantalla Dividida con Instrucciones y Terminal -->
+    <div id="lesson-view" class="view">
+        <div class="container">
+            <!-- Left Panel: Instructions -->
+            <div class="left-panel" id="left-panel">
+                <div id="instructions-container">
+                    <!-- Level Navigation -->
+                    <div class="level-navigation">
+                        <button id="prev-level-btn" class="nav-button" disabled>← Anterior</button>
+                        <span id="level-indicator" class="level-indicator">Prueba 1 de 10</span>
+                        <button id="next-level-btn" class="nav-button">Siguiente →</button>
+                        <button id="home-btn" class="nav-button home-button">Inicio</button>
+                    </div>
+                    
+                    <div id="markdown-content">
+                        <!-- Markdown content will be rendered here dynamically -->
+                    </div>
+                    
+                    <!-- Tasks Section -->
+                    <div id="tasks-section" class="tasks-section">
+                        <h3>Tareas:</h3>
+                        <ul id="tasks-list"></ul>
+                    </div>
+                    
+                    <button id="verify-btn" class="verify-button">Validar Tarea</button>
+                </div>
+            </div>
+            
+            <!-- Resizer -->
+            <div class="resizer" id="resizer"></div>
+            
+            <!-- Right Panel: Terminal -->
+            <div class="right-panel" id="right-panel">
+                <div id="terminal-container"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Cargar courses.js antes de client.js -->
+    <script src="/src/courses.js"></script>
+    <script src="/src/client.js"></script>
+</body>
+</html>
+

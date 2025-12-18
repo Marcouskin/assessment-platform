@@ -1,0 +1,698 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #1e1e1e;
+}
+
+/* Sistema de Vistas */
+.view {
+    display: none;
+    height: 100vh;
+    width: 100vw;
+}
+
+.view.active {
+    display: block;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+    position: relative;
+}
+
+.left-panel {
+    width: 50%;
+    min-width: 20%;
+    max-width: 80%;
+}
+
+.right-panel {
+    flex: 1;
+    min-width: 20%;
+}
+
+/* Resizer */
+.resizer {
+    width: 4px;
+    background-color: #cc0000;
+    cursor: col-resize;
+    user-select: none;
+    transition: background-color 0.2s ease;
+}
+
+.resizer:hover {
+    background-color: #ff0000;
+}
+
+/* Left Panel: Instructions */
+.left-panel {
+    background-color: #ffffff;
+    overflow-y: auto;
+    padding: 20px;
+    border-right: 2px solid #cc0000;
+}
+
+#instructions-container {
+    max-width: 100%;
+}
+
+#instructions-container h1 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+#markdown-content {
+    line-height: 1.6;
+    color: #333;
+}
+
+/* Estilos para el contenido Markdown renderizado */
+#markdown-content h2 {
+    color: #2c3e50;
+    margin-top: 24px;
+    margin-bottom: 12px;
+    font-size: 20px;
+}
+
+#markdown-content h3 {
+    color: #34495e;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+#markdown-content p {
+    margin-bottom: 12px;
+}
+
+#markdown-content ul, #markdown-content ol {
+    margin-left: 20px;
+    margin-bottom: 12px;
+}
+
+#markdown-content code {
+    background-color: #f4f4f4;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+}
+
+/* Interactive code blocks (click-to-run) */
+.interactive-code-block {
+    background-color: #2d2d2d;
+    color: #f8f8f2;
+    padding: 12px 16px;
+    border-radius: 4px;
+    margin: 12px 0;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    cursor: pointer;
+    border: 2px solid #cc0000;
+    transition: all 0.2s ease;
+    position: relative;
+    display: block;
+    user-select: none;
+}
+
+.interactive-code-block:hover {
+    background-color: #3d3d3d;
+    border-color: #ff0000;
+    transform: translateX(4px);
+}
+
+.interactive-code-block:active {
+    transform: translateX(2px);
+    background-color: #4d4d4d;
+}
+
+/* Verify Progress Button */
+.verify-button {
+    margin-top: 24px;
+    padding: 12px 24px;
+    background-color: #cc0000;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    width: 100%;
+}
+
+.verify-button:hover {
+    background-color: #ff0000;
+}
+
+.verify-button:active {
+    background-color: #990000;
+}
+
+/* Panel Derecho: Terminal */
+.right-panel {
+    background-color: #000000;
+    display: flex;
+    flex-direction: column;
+}
+
+#terminal-container {
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+}
+
+/* Scrollbar personalizado para el panel izquierdo */
+.left-panel::-webkit-scrollbar {
+    width: 8px;
+}
+
+.left-panel::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.left-panel::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+.left-panel::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* ============================================
+   VISTA HOME: Menú de Selección de Cursos
+   ============================================ */
+
+.home-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    height: 100vh;
+    overflow-y: auto;
+    background: #f5f5f5;
+}
+
+.home-header {
+    text-align: center;
+    color: #333;
+    margin-bottom: 50px;
+}
+
+.home-header h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.home-header p {
+    font-size: 20px;
+    color: #666;
+}
+
+/* Grid de Cursos */
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.course-card {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+}
+
+.course-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+}
+
+.course-logo {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    margin-bottom: 16px;
+}
+
+.course-card h2 {
+    color: #2c3e50;
+    margin-bottom: 12px;
+    font-size: 24px;
+}
+
+.course-card p {
+    color: #7f8c8d;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.course-stats {
+    margin-bottom: 20px;
+    color: #95a5a6;
+    font-size: 14px;
+}
+
+.start-course-btn {
+    background: #333;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    width: 100%;
+}
+
+.start-course-btn:hover {
+    background: #555;
+}
+
+.start-course-btn:hover {
+    opacity: 0.9;
+}
+
+.coming-soon {
+    color: #95a5a6;
+    font-style: italic;
+    padding: 12px;
+}
+
+/* ============================================
+   NAVEGACIÓN DE NIVELES
+   ============================================ */
+
+.level-navigation {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 12px;
+    background-color: #fff5f5;
+    border-radius: 6px;
+    border: 1px solid #cc0000;
+    flex-wrap: wrap;
+}
+
+.level-navigation .nav-button {
+    flex-shrink: 0;
+}
+
+.level-navigation .level-indicator {
+    flex: 1;
+    text-align: center;
+    min-width: 120px;
+}
+
+.nav-button {
+    padding: 8px 16px;
+    background-color: #cc0000;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.nav-button:hover:not(:disabled) {
+    background-color: #ff0000;
+}
+
+.nav-button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.home-button {
+    background-color: #6c757d;
+    margin-left: auto;
+}
+
+.home-button:hover {
+    background-color: #5a6268;
+}
+
+.level-indicator {
+    font-weight: bold;
+    color: #2c3e50;
+    font-size: 16px;
+}
+
+/* ============================================
+   TASKS SECTION
+   ============================================ */
+
+.tasks-section {
+    margin-top: 24px;
+    margin-bottom: 24px;
+    padding: 16px;
+    background-color: #fff5f5;
+    border-left: 4px solid #cc0000;
+    border-radius: 4px;
+}
+
+.tasks-section h3 {
+    color: #cc0000;
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+.tasks-section ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.tasks-section li {
+    padding: 8px 0;
+    padding-left: 24px;
+    position: relative;
+    color: #2c3e50;
+}
+
+.tasks-section li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: #cc0000;
+    font-weight: bold;
+}
+
+/* Vista de Resultados - Diseño Profesional */
+.results-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+    background: #f5f5f5;
+}
+
+#results-content {
+    width: 100%;
+    max-width: 1000px;
+}
+
+.assessment-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif;
+}
+
+.assessment-header {
+    padding: 24px 32px;
+    color: white;
+}
+
+.assessment-header h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.assessment-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    padding: 40px 32px;
+}
+
+.assessment-chart-column {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.donut-chart {
+    width: 250px;
+    height: 250px;
+}
+
+.donut-ring {
+    stroke: #e0e0e0;
+}
+
+.donut-segment {
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1.5s ease-in-out;
+}
+
+.donut-text {
+    font-size: 36px;
+    font-weight: bold;
+    fill: #333;
+}
+
+.donut-percentage {
+    font-size: 48px;
+    font-weight: 700;
+}
+
+.assessment-info-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.assessment-level-title {
+    font-size: 28px;
+    font-weight: 600;
+    color: #333;
+    margin: 0 0 16px 0;
+}
+
+.assessment-description {
+    font-size: 16px;
+    color: #666;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.assessment-footer {
+    padding: 32px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.assessment-breakdown-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+    margin: 0 0 20px 0;
+}
+
+.assessment-levels-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.assessment-level-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 6px;
+    background: #f9f9f9;
+}
+
+.assessment-level-item.passed {
+    background: #f0f9f0;
+}
+
+.assessment-level-item.failed {
+    background: #fff5f5;
+}
+
+.assessment-level-icon {
+    font-size: 20px;
+    font-weight: bold;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.assessment-level-item.passed .assessment-level-icon {
+    color: #22c55e;
+}
+
+.assessment-level-item.failed .assessment-level-icon {
+    color: #ef4444;
+}
+
+.assessment-level-name {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.assessment-level-item.passed .assessment-level-name {
+    color: #333;
+}
+
+.assessment-level-item.failed .assessment-level-name {
+    color: #dc2626;
+}
+
+.assessment-actions {
+    padding: 24px 32px;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.assessment-btn-primary,
+.assessment-btn-secondary {
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+.assessment-btn-primary {
+    color: white;
+}
+
+.assessment-btn-primary:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.assessment-btn-secondary {
+    background: white;
+    color: #333;
+    border: 2px solid #e0e0e0;
+}
+
+.assessment-btn-secondary:hover {
+    background: #f5f5f5;
+    border-color: #ccc;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .assessment-body {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .assessment-levels-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .assessment-actions {
+        flex-direction: column;
+    }
+    
+    .assessment-btn-primary,
+    .assessment-btn-secondary {
+        width: 100%;
+    }
+}
+
+/* Colores específicos por curso */
+.lesson-view[data-course="linux"] .resizer,
+.lesson-view[data-course="linux"] .verify-button,
+.lesson-view[data-course="linux"] .nav-button {
+    background-color: #cc0000;
+    border-color: #cc0000;
+}
+
+.lesson-view[data-course="git"] .resizer,
+.lesson-view[data-course="git"] .verify-button,
+.lesson-view[data-course="git"] .nav-button {
+    background-color: #F05032;
+    border-color: #F05032;
+}
+
+/* Ajustar resizer color dinámicamente */
+.resizer {
+    background-color: #cc0000;
+}
+
+body[data-course="git"] .resizer {
+    background-color: #F05032;
+}
+
+body[data-course="git"] .verify-button {
+    background-color: #F05032;
+}
+
+body[data-course="git"] .verify-button:hover {
+    background-color: #d43e26;
+}
+
+body[data-course="git"] .nav-button {
+    background-color: #F05032;
+}
+
+body[data-course="git"] .nav-button:hover {
+    background-color: #d43e26;
+}
+
+/* Docker - Azul Ballena (#2496ED) */
+body[data-course="docker"] .resizer {
+    background-color: #2496ED;
+}
+
+body[data-course="docker"] .verify-button {
+    background-color: #2496ED;
+}
+
+body[data-course="docker"] .verify-button:hover {
+    background-color: #1e7dd4;
+}
+
+body[data-course="docker"] .nav-button {
+    background-color: #2496ED;
+}
+
+body[data-course="docker"] .nav-button:hover {
+    background-color: #1e7dd4;
+}
+
+/* Linux - Botones Inicio y Anterior siempre rojos */
+body[data-course="linux"] .home-button,
+body[data-course="linux"] #prev-level-btn {
+    background-color: #cc0000 !important;
+    border-color: #cc0000 !important;
+}
+
+body[data-course="linux"] .home-button:hover,
+body[data-course="linux"] #prev-level-btn:hover {
+    background-color: #ff0000 !important;
+}
+
+

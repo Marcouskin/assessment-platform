@@ -1,0 +1,69 @@
+services:
+  # Servicio de la aplicación principal
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: assessment-platform-app
+    ports:
+      - "3000:3000"
+    volumes:
+      # Montar código fuente para hot reloading
+      - ../src:/app/src
+      - ../package.json:/app/package.json
+      - ../package-lock.json:/app/package-lock.json
+      # Excluir node_modules del host (usar los del contenedor)
+      - /app/node_modules
+    environment:
+      # Configurar DOCKER_HOST para que la app se comunique con DinD
+      - DOCKER_HOST=tcp://docker:2375
+      # Variables de entorno adicionales
+      - NODE_ENV=development
+      - PORT=3000
+    depends_on:
+      - docker
+    networks:
+      - assessment-network
+    # Mantener el contenedor corriendo
+    restart: unless-stopped
+    # El contenedor necesita ciertos privilegios para algunas operaciones
+    # (pero menos que DinD)
+    privileged: false
+    # Configurar el shell por defecto (zsh como en el código original)
+    stdin_open: true
+    tty: true
+
+  # Servicio Docker-in-Docker (DinD)
+  # Este servicio proporciona un daemon de Docker completamente aislado
+  docker:
+    image: docker:dind
+    container_name: assessment-platform-docker
+    privileged: true
+    environment:
+      # Deshabilitar TLS para simplificar (solo desarrollo)
+      - DOCKER_TLS_CERTDIR=""
+      # Configurar el daemon para escuchar en TCP
+      - DOCKER_HOST=tcp://0.0.0.0:2375
+    ports:
+      # Exponer puerto Docker (opcional, para debugging)
+      - "2375:2375"
+    volumes:
+      # Volumen para persistir datos de Docker (imágenes, contenedores, etc.)
+      - docker-data:/var/lib/docker
+    networks:
+      - assessment-network
+    restart: unless-stopped
+    # Configuración del daemon Docker para DinD
+    # Escucha en socket Unix y TCP para comunicación desde el contenedor app
+    command: --host=unix:///var/run/docker.sock --host=tcp://0.0.0.0:2375 --storage-driver=overlay2
+
+networks:
+  assessment-network:
+    driver: bridge
+    name: assessment-network
+
+volumes:
+  docker-data:
+    name: assessment-platform-docker-data
+    driver: local
+
